@@ -10,5 +10,4 @@ import java.util.Map;
 public interface IPingController {
     @GetMapping
     ResponseEntity<Map<String, String>> find();
-
 }
