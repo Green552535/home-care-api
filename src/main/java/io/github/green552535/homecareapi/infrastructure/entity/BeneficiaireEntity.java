@@ -19,13 +19,13 @@ public class BeneficiaireEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nom", nullable = false , length = 100)
+    @Column(name = "nom", nullable = false, length = 100)
     private String nom;
 
-    @Column( name = "prenom" , nullable = false, length = 100)
+    @Column(name = "prenom", nullable = false, length = 100)
     private String prenom;
 
-    @Column( name = "date_naissance", nullable = false)
+    @Column(name = "date_naissance", nullable = false)
     private LocalDate dateNaissance;
 
     @Column(name = "adresse")
@@ -33,4 +33,7 @@ public class BeneficiaireEntity {
 
     @Column(name = "telephone", length = 20)
     private String telephone;
+
+    @Column(name = "email")
+    private String email;
 }

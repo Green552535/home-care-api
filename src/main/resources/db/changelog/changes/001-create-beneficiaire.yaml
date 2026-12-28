@@ -1,0 +1,48 @@
+# changeset
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-beneficiaire
+      author: Essou
+      changes:
+        - createTable:
+            tableName: beneficiaire
+            columns:
+              - column:
+                  name: id_beneficiaire
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+
+              - column:
+                  name: adresse
+                  type: VARCHAR(255)
+
+              - column:
+                  name: date_naissance
+                  type: date
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: nom
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: prenom
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: telephone
+                  type: VARCHAR(20)
+
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+
+
+
