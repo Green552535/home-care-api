@@ -19,11 +19,12 @@ public class BeneficiaireControllerImpl implements IBeneficiaireController {
     @Override
     public ResponseEntity<BeneficiaireResponse> create(final BeneficiaireRequest request) {
         final BeneficiaireResponse response = service.createBeneficiaire(request);
-        URI uri = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(response.id())
-                .toUri();
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(response.id()).toUri();
         return ResponseEntity.created(uri).body(response);
+    }
+
+    @Override
+    public ResponseEntity<BeneficiaireResponse> findBeneficiaireById(Long id) {
+        return ResponseEntity.ok(service.findBeneficiaireById(id));
     }
 }

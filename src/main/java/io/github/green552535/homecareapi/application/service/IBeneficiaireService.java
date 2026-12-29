@@ -6,4 +6,6 @@ import io.github.green552535.homecareapi.exposition.dto.response.BeneficiaireRes
 public interface IBeneficiaireService {
 
     BeneficiaireResponse createBeneficiaire(final BeneficiaireRequest request);
+
+    BeneficiaireResponse findBeneficiaireById(final Long id);
 }

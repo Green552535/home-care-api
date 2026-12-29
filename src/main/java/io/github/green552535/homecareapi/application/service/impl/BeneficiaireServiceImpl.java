@@ -1,5 +1,6 @@
 package io.github.green552535.homecareapi.application.service.impl;
 
+import io.github.green552535.homecareapi.application.exception.ResourceNotFoundException;
 import io.github.green552535.homecareapi.application.service.IBeneficiaireService;
 import io.github.green552535.homecareapi.exposition.dto.request.BeneficiaireRequest;
 import io.github.green552535.homecareapi.exposition.dto.response.BeneficiaireResponse;
@@ -19,5 +20,11 @@ public class BeneficiaireServiceImpl implements IBeneficiaireService {
     public BeneficiaireResponse createBeneficiaire(BeneficiaireRequest request) {
         BeneficiaireEntity savedEntity = repository.save(mapper.toEntity(request));
         return mapper.toResponse(savedEntity);
+    }
+
+    @Override
+    public BeneficiaireResponse findBeneficiaireById(Long id) {
+        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Le bénéficiaire avec l'id " + id + " n'existe pas "));
+        return mapper.toResponse(findById);
     }
 }
