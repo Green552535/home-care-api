@@ -1,0 +1,29 @@
+package io.github.green552535.homecareapi.exposition.controller.impl;
+
+import io.github.green552535.homecareapi.application.service.IBeneficiaireService;
+import io.github.green552535.homecareapi.exposition.controller.IBeneficiaireController;
+import io.github.green552535.homecareapi.exposition.dto.request.BeneficiaireRequest;
+import io.github.green552535.homecareapi.exposition.dto.response.BeneficiaireResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
+
+@RestController
+@RequiredArgsConstructor
+public class BeneficiaireControllerImpl implements IBeneficiaireController {
+    private final IBeneficiaireService service;
+
+    @Override
+    public ResponseEntity<BeneficiaireResponse> create(final BeneficiaireRequest request) {
+        final BeneficiaireResponse response = service.createBeneficiaire(request);
+        URI uri = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(response.id())
+                .toUri();
+        return ResponseEntity.created(uri).body(response);
+    }
+}
