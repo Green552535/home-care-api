@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -26,5 +27,10 @@ public class BeneficiaireControllerImpl implements IBeneficiaireController {
     @Override
     public ResponseEntity<BeneficiaireResponse> findBeneficiaireById(Long id) {
         return ResponseEntity.ok(service.findBeneficiaireById(id));
+    }
+
+    @Override
+    public ResponseEntity<List<BeneficiaireResponse>> getAllBeneficiaire() {
+        return ResponseEntity.ok(service.findAllBeneficiaire());
     }
 }

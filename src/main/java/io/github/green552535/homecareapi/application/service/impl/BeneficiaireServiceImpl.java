@@ -10,6 +10,8 @@ import io.github.green552535.homecareapi.infrastructure.repository.BeneficiaireR
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class BeneficiaireServiceImpl implements IBeneficiaireService {
@@ -24,7 +26,13 @@ public class BeneficiaireServiceImpl implements IBeneficiaireService {
 
     @Override
     public BeneficiaireResponse findBeneficiaireById(Long id) {
-        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Le bénéficiaire avec l'id " + id + " n'existe pas "));
+        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Le bénéficiaire avec l'id " + id + " n'existe pas"));
         return mapper.toResponse(findById);
+    }
+
+    @Override
+    public List<BeneficiaireResponse> findAllBeneficiaire() {
+        List<BeneficiaireEntity> findAll = repository.findAll();
+        return mapper.mapListToResponse(findAll);
     }
 }

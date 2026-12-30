@@ -5,6 +5,8 @@ import io.github.green552535.homecareapi.exposition.dto.response.BeneficiaireRes
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RequestMapping("/api/beneficiaires")
 public interface IBeneficiaireController {
     @PostMapping
@@ -12,4 +14,7 @@ public interface IBeneficiaireController {
 
     @GetMapping("/{id}")
     ResponseEntity<BeneficiaireResponse> findBeneficiaireById(@PathVariable("id") final Long id);
+
+    @GetMapping()
+    ResponseEntity<List<BeneficiaireResponse>> getAllBeneficiaire();
 }

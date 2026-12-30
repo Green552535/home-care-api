@@ -7,6 +7,8 @@ import io.github.green552535.homecareapi.exposition.mapper.IBeneficiaireMapper;
 import io.github.green552535.homecareapi.infrastructure.entity.BeneficiaireEntity;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 
 @Component
 public class BeneficiaireMapperImpl implements IBeneficiaireMapper {
@@ -32,5 +34,12 @@ public class BeneficiaireMapperImpl implements IBeneficiaireMapper {
                 entity.getAdresse(),
                 entity.getTelephone(),
                 entity.getEmail());
+    }
+
+    @Override
+    public List<BeneficiaireResponse> mapListToResponse(List<BeneficiaireEntity> listEntity) {
+        return listEntity.stream()
+                .map(this::toResponse)
+                .toList();
     }
 }
