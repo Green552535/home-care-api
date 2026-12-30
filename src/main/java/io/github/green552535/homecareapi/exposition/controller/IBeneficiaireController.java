@@ -20,4 +20,7 @@ public interface IBeneficiaireController {
 
     @PutMapping("/{id}")
     ResponseEntity<BeneficiaireResponse> updateBeneficiaire(@RequestBody final BeneficiaireRequest request, @PathVariable("id") final Long id);
+
+    @DeleteMapping("/{id}")
+    ResponseEntity<Void> deleteBeneficiaire(@PathVariable("id") final Long id);
 }

@@ -39,4 +39,10 @@ public class BeneficiaireControllerImpl implements IBeneficiaireController {
         final BeneficiaireResponse response = service.updateBeneficiaire(request, id);
         return ResponseEntity.ok(response);
     }
+
+    @Override
+    public ResponseEntity<Void> deleteBeneficiaire(final Long id) {
+        service.deleteBeneficiaire(id);
+        return ResponseEntity.noContent().build();
+    }
 }

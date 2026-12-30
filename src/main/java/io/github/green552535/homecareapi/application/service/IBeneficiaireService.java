@@ -14,4 +14,6 @@ public interface IBeneficiaireService {
     List<BeneficiaireResponse> findAllBeneficiaire();
 
     BeneficiaireResponse updateBeneficiaire(final BeneficiaireRequest request, final Long id);
+
+    void deleteBeneficiaire(final Long id);
 }

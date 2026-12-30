@@ -43,4 +43,11 @@ public class BeneficiaireServiceImpl implements IBeneficiaireService {
         BeneficiaireEntity savedEntity = repository.save(findById);
         return mapper.toResponse(savedEntity);
     }
+
+    @Override
+    public void deleteBeneficiaire(Long id) {
+        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Le bénéficiaire avec l'id " + id + " n'existe pas"));
+        repository.delete(findById);
+
+    }
 }
