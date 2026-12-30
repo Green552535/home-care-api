@@ -17,4 +17,7 @@ public interface IBeneficiaireController {
 
     @GetMapping()
     ResponseEntity<List<BeneficiaireResponse>> getAllBeneficiaire();
+
+    @PutMapping("/{id}")
+    ResponseEntity<BeneficiaireResponse> updateBeneficiaire(@RequestBody final BeneficiaireRequest request, @PathVariable("id") final Long id);
 }

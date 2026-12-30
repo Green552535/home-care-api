@@ -25,12 +25,18 @@ public class BeneficiaireControllerImpl implements IBeneficiaireController {
     }
 
     @Override
-    public ResponseEntity<BeneficiaireResponse> findBeneficiaireById(Long id) {
+    public ResponseEntity<BeneficiaireResponse> findBeneficiaireById(final Long id) {
         return ResponseEntity.ok(service.findBeneficiaireById(id));
     }
 
     @Override
     public ResponseEntity<List<BeneficiaireResponse>> getAllBeneficiaire() {
         return ResponseEntity.ok(service.findAllBeneficiaire());
+    }
+
+    @Override
+    public ResponseEntity<BeneficiaireResponse> updateBeneficiaire(final BeneficiaireRequest request, final Long id) {
+        final BeneficiaireResponse response = service.updateBeneficiaire(request, id);
+        return ResponseEntity.ok(response);
     }
 }

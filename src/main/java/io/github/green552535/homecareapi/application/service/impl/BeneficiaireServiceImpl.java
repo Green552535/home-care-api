@@ -35,4 +35,12 @@ public class BeneficiaireServiceImpl implements IBeneficiaireService {
         List<BeneficiaireEntity> findAll = repository.findAll();
         return mapper.mapListToResponse(findAll);
     }
+
+    @Override
+    public BeneficiaireResponse updateBeneficiaire(BeneficiaireRequest request, Long id) {
+        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Le bénéficiaire avec l'id " + id + " n'existe pas"));
+        mapper.updateEntity(findById, request);
+        BeneficiaireEntity savedEntity = repository.save(findById);
+        return mapper.toResponse(savedEntity);
+    }
 }

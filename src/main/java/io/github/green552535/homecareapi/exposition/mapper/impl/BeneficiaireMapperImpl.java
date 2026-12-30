@@ -42,4 +42,14 @@ public class BeneficiaireMapperImpl implements IBeneficiaireMapper {
                 .map(this::toResponse)
                 .toList();
     }
+
+    @Override
+    public void updateEntity(BeneficiaireEntity entity, BeneficiaireRequest request) {
+        entity.setNom(request.nom());
+        entity.setPrenom(request.prenom());
+        entity.setDateNaissance(request.dateNaissance());
+        entity.setAdresse(request.adresse());
+        entity.setTelephone(request.telephone());
+        entity.setEmail(request.email());
+    }
 }

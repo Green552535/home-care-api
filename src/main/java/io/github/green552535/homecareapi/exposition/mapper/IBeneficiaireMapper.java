@@ -14,4 +14,6 @@ public interface IBeneficiaireMapper {
     BeneficiaireResponse toResponse(final BeneficiaireEntity entity);
 
     List<BeneficiaireResponse> mapListToResponse(final List<BeneficiaireEntity> listEntity);
+
+    void updateEntity(final BeneficiaireEntity entity, final BeneficiaireRequest request);
 }
