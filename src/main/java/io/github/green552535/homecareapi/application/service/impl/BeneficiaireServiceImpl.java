@@ -17,6 +17,9 @@ import java.util.List;
 public class BeneficiaireServiceImpl implements IBeneficiaireService {
     private final IBeneficiaireMapper mapper;
     private final BeneficiaireRepository repository;
+    private static final String BENEFICIAIRE_NOT_FOUND_MESSAGE_1 = "Le bénéficiaire avec l'id ";
+    private static final String BENEFICIAIRE_NOT_FOUND_MESSAGE_2 = " n'existe pas";
+
 
     @Override
     public BeneficiaireResponse createBeneficiaire(BeneficiaireRequest request) {
@@ -26,7 +29,7 @@ public class BeneficiaireServiceImpl implements IBeneficiaireService {
 
     @Override
     public BeneficiaireResponse findBeneficiaireById(Long id) {
-        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Le bénéficiaire avec l'id " + id + " n'existe pas"));
+        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(BENEFICIAIRE_NOT_FOUND_MESSAGE_1 + id + BENEFICIAIRE_NOT_FOUND_MESSAGE_2));
         return mapper.toResponse(findById);
     }
 
@@ -38,7 +41,7 @@ public class BeneficiaireServiceImpl implements IBeneficiaireService {
 
     @Override
     public BeneficiaireResponse updateBeneficiaire(BeneficiaireRequest request, Long id) {
-        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Le bénéficiaire avec l'id " + id + " n'existe pas"));
+        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(BENEFICIAIRE_NOT_FOUND_MESSAGE_1 + id + BENEFICIAIRE_NOT_FOUND_MESSAGE_2));
         mapper.updateEntity(findById, request);
         BeneficiaireEntity savedEntity = repository.save(findById);
         return mapper.toResponse(savedEntity);
@@ -46,7 +49,7 @@ public class BeneficiaireServiceImpl implements IBeneficiaireService {
 
     @Override
     public void deleteBeneficiaire(Long id) {
-        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Le bénéficiaire avec l'id " + id + " n'existe pas"));
+        BeneficiaireEntity findById = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(BENEFICIAIRE_NOT_FOUND_MESSAGE_1 + id + BENEFICIAIRE_NOT_FOUND_MESSAGE_2));
         repository.delete(findById);
 
     }
